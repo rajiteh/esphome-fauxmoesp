@@ -36,8 +36,9 @@ class WiFiCompat {
     }
 
     String macAddress() {
-        std::string mac = esphome::get_mac_address_pretty();
-        return String(mac.c_str());
+        char mac[esphome::MAC_ADDRESS_PRETTY_BUFFER_SIZE];
+        esphome::get_mac_address_pretty_into_buffer(mac);
+        return String(mac);
     }
 };
 
